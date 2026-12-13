@@ -18,13 +18,9 @@ jobs:
     - name: Setup NuGet
       uses: NuGet/setup-nuget@v1.1.1
 
-    # 👇 强制指定 packages 的还原路径，与项目期望的 ..\packages 对齐
-    - name: Restore NuGet packages
-      run: nuget restore "./实验4_241220111_龚泓竹/project/SecondHandSystem.sln" -PackagesDirectory "./实验4_241220111_龚泓竹/packages"
-
-    - name: Build Solution
-      # 👇 顺便加上 msbuild 指定的包路径，双保险
-      run: msbuild "./实验4_241220111_龚泓竹/project/SecondHandSystem.vcxproj" /p:Configuration=Debug /p:SolutionDir="./实验4_241220111_龚泓竹/"
+    # 编译 sln 时，加上 -restore 参数，让 MSBuild 自动处理 packages.config
+    - name: Build Solution with Restore
+      run: msbuild "./实验4_241220111_龚泓竹/project/SecondHandSystem.sln" -t:restore,build -p:Configuration=Debug
 
     - name: Run Tests
       run: |

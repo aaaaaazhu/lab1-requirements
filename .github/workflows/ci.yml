@@ -18,14 +18,11 @@ jobs:
     - name: Setup NuGet
       uses: NuGet/setup-nuget@v1.1.1
 
-    - name: Restore NuGet packages
-      run: nuget restore "./实验4_241220111_龚泓竹/project/SecondHandSystem.sln"
-
-    - name: Build Solution
-      run: msbuild "./实验4_241220111_龚泓竹/project/SecondHandSystem.sln" /p:Configuration=Debug
+    - name: Restore and Build Project
+      run: msbuild "./实验4_241220111_龚泓竹/project/SecondHandSystem.vcxproj" -t:restore,build -p:Configuration=Debug
 
     - name: Run Tests
       run: |
-        # 在整个目录递归寻找生成的 exe 并运行
+        # 寻找生成的 exe 并运行
         $testExe = Get-ChildItem -Path . -Filter "SecondHandSystem.exe" -Recurse | Select-Object -First 1
         & $testExe.FullName

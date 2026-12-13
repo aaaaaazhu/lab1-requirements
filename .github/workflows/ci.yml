@@ -18,11 +18,16 @@ jobs:
     - name: Setup NuGet
       uses: NuGet/setup-nuget@v1.1.1
 
-    - name: Restore and Build Project
-      run: msbuild "./实验4_241220111_龚泓竹/project/SecondHandSystem.vcxproj" -t:restore,build -p:Configuration=Debug
+    # 1. 使用 nuget restore 明确还原包到项目引用的路径
+    - name: Restore NuGet packages
+      run: nuget restore "./实验4_241220111_龚泓竹/project/SecondHandSystem.sln" -PackagesDirectory "packages"
 
+    # 2. 直接编译 vcxproj 文件，绕过 sln 的路径依赖
+    - name: Build Solution
+      run: msbuild "./实验4_241220111_龚泓竹/project/SecondHandSystem.vcxproj" /p:Configuration=Debug
+
+    # 3. 运行测试
     - name: Run Tests
       run: |
-        # 寻找生成的 exe 并运行
         $testExe = Get-ChildItem -Path . -Filter "SecondHandSystem.exe" -Recurse | Select-Object -First 1
         & $testExe.FullName

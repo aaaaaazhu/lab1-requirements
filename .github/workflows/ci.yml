@@ -18,11 +18,19 @@ jobs:
     - name: Setup NuGet
       uses: NuGet/setup-nuget@v1.1.1
 
-    # 编译 sln 时，加上 -restore 参数，让 MSBuild 自动处理 packages.config
-    - name: Build Solution with Restore
-      run: msbuild "./实验4_241220111_龚泓竹/project/SecondHandSystem.sln" -t:restore,build -p:Configuration=Debug
+    # 【核心修复】直接进入 packages.config 所在的目录，指定它去还原
+    # 并把包强行下载到上一级的 ..\packages 目录（完美契合 vcxproj 的路径）
+    - name: Restore NuGet packages
+      working-directory: ./实验4_241220111_龚泓竹/project/SecondHandSystem
+      run: nuget restore packages.config -PackagesDirectory ../packages
 
+    # 还原成功后，编译 sln 文件
+    - name: Build Solution
+      run: msbuild "./实验4_241220111_龚泓竹/project/SecondHandSystem.sln" /p:Configuration=Debug
+
+    # 运行测试
     - name: Run Tests
       run: |
         $testExe = Get-ChildItem -Path . -Filter "SecondHandSystem.exe" -Recurse | Select-Object -First 1
+        if ($null -eq $testExe) { throw "未找到生成的 exe！" }
         & $testExe.FullName

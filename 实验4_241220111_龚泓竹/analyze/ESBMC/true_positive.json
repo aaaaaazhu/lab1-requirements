@@ -1,0 +1,23 @@
+{
+    "1": {
+        "CWE": "CWE-401",
+        "name": "MemoryLeak",
+        "File": "Service.cpp",
+        "Line": "200",
+        "At": "int* leakArray = new int[100];"
+    },
+    "2": {
+        "CWE": "CWE-369",
+        "name": "DivisionByZero",
+        "File": "Service.cpp",
+        "Line": "209",
+        "At": "return a / b;"
+    },
+    "3": {
+        "CWE": "CWE-125",
+        "name": "ArrayOutOfBounds",
+        "File": "Service.cpp",
+        "Line": "217",
+        "At": "for (int i = 0; i <= 5; i++) {"
+    }
+}

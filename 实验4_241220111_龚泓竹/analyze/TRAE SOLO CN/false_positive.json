@@ -1,0 +1,9 @@
+{
+    "1": {
+        "CWE": "CWE-476",
+        "name": "PotentialNullPointerDereference",
+        "File": "Service.cpp",
+        "Line": "124",
+        "At": "Product p = _db.getProductById(productId);"
+    }
+}

@@ -1,0 +1,9 @@
+{
+    "1": {
+        "CWE": "N/A",
+        "name": "unusedFunctionStyle",
+        "File": "Service.cpp",
+        "Line": "199",
+        "At": "void Service::testMemoryLeak()"
+    }
+}
